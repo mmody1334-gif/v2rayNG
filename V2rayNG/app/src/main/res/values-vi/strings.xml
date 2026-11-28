@@ -562,4 +562,20 @@
     <string name="sub_info_open_page">Mở trang thông tin đăng ký</string>
     <string name="sub_info_unlimited">Không giới hạn</string>
 
+    <!-- Telegram proxy -->
+    <string name="tgproxy_title">Proxy Telegram</string>
+    <string name="tgproxy_intro">%1$d proxy MTProto ổn định, đã kiểm tra lại từ điện thoại của bạn. Chạm vào một proxy để mở trong Telegram, rồi chạm Kết nối.</string>
+    <string name="tgproxy_connect_fastest">Kết nối nhanh nhất</string>
+    <string name="tgproxy_retest">Kiểm tra lại</string>
+    <string name="tgproxy_testing">Đang kiểm tra…</string>
+    <string name="tgproxy_unreachable">Không phản hồi</string>
+    <string name="tgproxy_stable">Ổn định %1$d/%2$d</string>
+    <string name="tgproxy_type_faketls">Fake-TLS</string>
+    <string name="tgproxy_type_secure">Bảo mật</string>
+    <string name="tgproxy_type_classic">Thường</string>
+    <string name="tgproxy_open">Mở %1$s trong Telegram</string>
+    <string name="tgproxy_load_failed">Không tải được danh sách proxy Telegram</string>
+    <string name="tgproxy_empty">Hiện không có proxy Telegram nào hoạt động. Hãy thử lại sau.</string>
+    <string name="tgproxy_no_telegram">Chưa cài Telegram</string>
+
 </resources>

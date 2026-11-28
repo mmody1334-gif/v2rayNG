@@ -623,4 +623,21 @@
     <string name="collector_clean">Clean IPs (not listed as VPN)</string>
     <string name="collector_gulf4">Same time zone as Oman (UAE/Oman)</string>
     <string name="check_open_time_settings">Open time settings (set to %1$s)</string>
+
+    <!-- Telegram proxy -->
+    <string name="tgproxy_title">Telegram Proxy</string>
+    <string name="tgproxy_intro">%1$d stable MTProto proxies, re-tested from your phone. Tap one to open it in Telegram, then tap Connect.</string>
+    <string name="tgproxy_connect_fastest">Connect the fastest</string>
+    <string name="tgproxy_retest">Test again</string>
+    <string name="tgproxy_testing">Testing…</string>
+    <string name="tgproxy_unreachable">No reply</string>
+    <string name="tgproxy_stable">Stable %1$d/%2$d</string>
+    <string name="tgproxy_type_faketls">Fake-TLS</string>
+    <string name="tgproxy_type_secure">Secure</string>
+    <string name="tgproxy_type_classic">Classic</string>
+    <string name="tgproxy_open">Open %1$s in Telegram</string>
+    <string name="tgproxy_load_failed">Could not load the Telegram proxy list</string>
+    <string name="tgproxy_empty">No working Telegram proxies right now. Try again later.</string>
+    <string name="tgproxy_no_telegram">Telegram is not installed</string>
+
 </resources>

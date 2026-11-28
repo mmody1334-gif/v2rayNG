@@ -565,4 +565,20 @@
     <string name="sub_info_traffic" translatable="false">%1$s / %2$s</string>
     <string name="sub_info_unlimited">Limitsiz</string>
 
+    <!-- Telegram proxy -->
+    <string name="tgproxy_title">Telegram proksi</string>
+    <string name="tgproxy_intro">%1$d sabit MTProto proksi, telefonunuzdan yenidən yoxlanılıb. Telegram-da açmaq üçün birinə toxunun, sonra Qoşul düyməsinə basın.</string>
+    <string name="tgproxy_connect_fastest">Ən sürətlisinə qoşul</string>
+    <string name="tgproxy_retest">Yenidən yoxla</string>
+    <string name="tgproxy_testing">Yoxlanılır…</string>
+    <string name="tgproxy_unreachable">Cavab yoxdur</string>
+    <string name="tgproxy_stable">Sabit %1$d/%2$d</string>
+    <string name="tgproxy_type_faketls">Fake-TLS</string>
+    <string name="tgproxy_type_secure">Təhlükəsiz</string>
+    <string name="tgproxy_type_classic">Adi</string>
+    <string name="tgproxy_open">%1$s proksisini Telegram-da aç</string>
+    <string name="tgproxy_load_failed">Telegram proksi siyahısı yüklənmədi</string>
+    <string name="tgproxy_empty">Hazırda işləyən Telegram proksisi yoxdur. Sonra yenidən cəhd edin.</string>
+    <string name="tgproxy_no_telegram">Telegram quraşdırılmayıb</string>
+
 </resources>

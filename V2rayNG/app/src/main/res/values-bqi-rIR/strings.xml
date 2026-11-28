@@ -564,4 +564,20 @@
     <string name="sub_info_open_page">واز کردن صفحه اطلاعات اشتراک</string>
     <string name="sub_info_unlimited">بی‌حد</string>
 
+    <!-- Telegram proxy -->
+    <string name="tgproxy_title">پروکسی تلگرام</string>
+    <string name="tgproxy_intro">%1$d پروکسی MTProto پایدار، دوباره از گوشی شما تست شده. روی یکی بزنید تا در تلگرام باز شود، بعد اتصال را بزنید.</string>
+    <string name="tgproxy_connect_fastest">اتصال به سریع‌ترین</string>
+    <string name="tgproxy_retest">تست دوباره</string>
+    <string name="tgproxy_testing">در حال تست…</string>
+    <string name="tgproxy_unreachable">پاسخ نمی‌دهد</string>
+    <string name="tgproxy_stable">پایدار %1$d/%2$d</string>
+    <string name="tgproxy_type_faketls">Fake-TLS</string>
+    <string name="tgproxy_type_secure">امن</string>
+    <string name="tgproxy_type_classic">معمولی</string>
+    <string name="tgproxy_open">باز کردن %1$s در تلگرام</string>
+    <string name="tgproxy_load_failed">فهرست پروکسی‌های تلگرام بارگیری نشد</string>
+    <string name="tgproxy_empty">فعلاً پروکسی تلگرام فعالی نیست. بعداً دوباره امتحان کنید.</string>
+    <string name="tgproxy_no_telegram">تلگرام نصب نیست</string>
+
 </resources>

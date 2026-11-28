@@ -163,6 +163,9 @@
             android:name=".ui.connectioncheck.ConnectionCheckActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.tgproxy.TgProxyActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.subscription.SubEditActivity"
             android:windowSoftInputMode="stateUnchanged|adjustResize"
             android:exported="false" />

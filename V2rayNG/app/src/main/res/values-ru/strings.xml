@@ -568,4 +568,20 @@
     <string name="sub_info_open_page">Открыть страницу подписки</string>
     <string name="sub_info_unlimited">Без ограничений</string>
 
+    <!-- Telegram proxy -->
+    <string name="tgproxy_title">Прокси Telegram</string>
+    <string name="tgproxy_intro">%1$d стабильных MTProto-прокси, проверены с вашего телефона. Нажмите на прокси, чтобы открыть его в Telegram, затем нажмите «Подключиться».</string>
+    <string name="tgproxy_connect_fastest">Подключить самый быстрый</string>
+    <string name="tgproxy_retest">Проверить снова</string>
+    <string name="tgproxy_testing">Проверка…</string>
+    <string name="tgproxy_unreachable">Нет ответа</string>
+    <string name="tgproxy_stable">Стабильность %1$d/%2$d</string>
+    <string name="tgproxy_type_faketls">Fake-TLS</string>
+    <string name="tgproxy_type_secure">Secure</string>
+    <string name="tgproxy_type_classic">Обычный</string>
+    <string name="tgproxy_open">Открыть %1$s в Telegram</string>
+    <string name="tgproxy_load_failed">Не удалось загрузить список прокси Telegram</string>
+    <string name="tgproxy_empty">Сейчас нет рабочих прокси Telegram. Попробуйте позже.</string>
+    <string name="tgproxy_no_telegram">Telegram не установлен</string>
+
 </resources>

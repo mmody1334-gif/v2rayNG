@@ -630,4 +630,21 @@
     <string name="collector_clean">IP نظيف (مش متسجل VPN)</string>
     <string name="collector_gulf4">نفس توقيت عُمان (الإمارات/عُمان)</string>
     <string name="check_open_time_settings">افتح إعدادات التوقيت (خليه %1$s)</string>
+
+    <!-- Telegram proxy -->
+    <string name="tgproxy_title">بروكسي تليجرام</string>
+    <string name="tgproxy_intro">%1$d بروكسي MTProto ثابت، متجرّبين من تليفونك. اضغط على أي واحد يفتح في تليجرام وبعدين اضغط اتصال.</string>
+    <string name="tgproxy_connect_fastest">اتصل بالأسرع</string>
+    <string name="tgproxy_retest">افحص تاني</string>
+    <string name="tgproxy_testing">جاري الفحص…</string>
+    <string name="tgproxy_unreachable">مش بيرد</string>
+    <string name="tgproxy_stable">ثابت %1$d/%2$d</string>
+    <string name="tgproxy_type_faketls">Fake-TLS</string>
+    <string name="tgproxy_type_secure">آمن</string>
+    <string name="tgproxy_type_classic">عادي</string>
+    <string name="tgproxy_open">افتح %1$s في تليجرام</string>
+    <string name="tgproxy_load_failed">تعذّر تحميل قايمة بروكسيات تليجرام</string>
+    <string name="tgproxy_empty">مفيش بروكسيات تليجرام شغالة دلوقتي. جرّب بعدين.</string>
+    <string name="tgproxy_no_telegram">تليجرام مش متثبت</string>
+
 </resources>

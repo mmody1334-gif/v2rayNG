@@ -564,4 +564,20 @@
     <string name="sub_info_open_page">সাবস্ক্রিপশন তথ্যের পাতা খুলুন</string>
     <string name="sub_info_unlimited">সীমাহীন</string>
 
+    <!-- Telegram proxy -->
+    <string name="tgproxy_title">টেলিগ্রাম প্রক্সি</string>
+    <string name="tgproxy_intro">%1$dটি স্থিতিশীল MTProto প্রক্সি, আপনার ফোন থেকে আবার পরীক্ষা করা হয়েছে। টেলিগ্রামে খুলতে একটিতে ট্যাপ করুন, তারপর Connect চাপুন।</string>
+    <string name="tgproxy_connect_fastest">দ্রুততমটিতে সংযোগ করুন</string>
+    <string name="tgproxy_retest">আবার পরীক্ষা করুন</string>
+    <string name="tgproxy_testing">পরীক্ষা চলছে…</string>
+    <string name="tgproxy_unreachable">সাড়া নেই</string>
+    <string name="tgproxy_stable">স্থিতিশীল %1$d/%2$d</string>
+    <string name="tgproxy_type_faketls">Fake-TLS</string>
+    <string name="tgproxy_type_secure">সুরক্ষিত</string>
+    <string name="tgproxy_type_classic">সাধারণ</string>
+    <string name="tgproxy_open">টেলিগ্রামে %1$s খুলুন</string>
+    <string name="tgproxy_load_failed">টেলিগ্রাম প্রক্সি তালিকা লোড করা যায়নি</string>
+    <string name="tgproxy_empty">এখন কোনো সচল টেলিগ্রাম প্রক্সি নেই। পরে আবার চেষ্টা করুন।</string>
+    <string name="tgproxy_no_telegram">টেলিগ্রাম ইনস্টল করা নেই</string>
+
 </resources>

@@ -562,4 +562,20 @@
     <string name="sub_info_open_page">開啟訂閱資訊頁面</string>
     <string name="sub_info_unlimited">無限制</string>
 
+    <!-- Telegram proxy -->
+    <string name="tgproxy_title">Telegram 代理</string>
+    <string name="tgproxy_intro">%1$d 個穩定的 MTProto 代理，已在你的手機上重新測試。點一下任一代理在 Telegram 中開啟，然後點連線。</string>
+    <string name="tgproxy_connect_fastest">連線最快的</string>
+    <string name="tgproxy_retest">重新測試</string>
+    <string name="tgproxy_testing">測試中…</string>
+    <string name="tgproxy_unreachable">無回應</string>
+    <string name="tgproxy_stable">穩定 %1$d/%2$d</string>
+    <string name="tgproxy_type_faketls">Fake-TLS</string>
+    <string name="tgproxy_type_secure">安全</string>
+    <string name="tgproxy_type_classic">一般</string>
+    <string name="tgproxy_open">在 Telegram 中開啟 %1$s</string>
+    <string name="tgproxy_load_failed">無法載入 Telegram 代理清單</string>
+    <string name="tgproxy_empty">目前沒有可用的 Telegram 代理，請稍後再試。</string>
+    <string name="tgproxy_no_telegram">未安裝 Telegram</string>
+
 </resources>
