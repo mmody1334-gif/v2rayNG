@@ -580,6 +580,10 @@
     <string name="collector_section_countries">By country</string>
     <string name="collector_select_all_countries">Select all</string>
     <string name="collector_fastest">Fastest</string>
+    <string name="best_server_button">Best server</string>
+    <string name="best_server_searching">Finding the best server…</string>
+    <string name="best_server_failed">Could not load servers. Check your internet and try again.</string>
+    <string name="best_server_selected">Best server: %1$s</string>
     <string name="collector_all">All servers</string>
     <string name="collector_servers_count">%1$d servers</string>
     <string name="collector_added_badge">Added ✓ · %1$d servers</string>
