@@ -196,6 +196,12 @@ fun MainScreen(
         ) { innerPadding ->
             val layoutDirection = LocalLayoutDirection.current
 
+            if (groups.isEmpty()) {
+                BestServerEmptyState(
+                    onClick = { onAction(MainAction.BestServer) },
+                    modifier = Modifier.padding(innerPadding)
+                )
+            }
             if (groups.isNotEmpty()) {
                 Column(
                     modifier = Modifier
