@@ -109,6 +109,13 @@ class MainActivity : HelperBaseComponentActivity() {
             onAction = { action ->
                 when (action) {
                     MainAction.ToggleService -> handleFabAction()
+                    MainAction.BestServer -> mainViewModel.bestServer {
+                        if (mainViewModel.uiState.value.isRunning) {
+                            LauncherManager.restartServiceOrStart(this, ::requestServiceStart)
+                        } else {
+                            requestServiceStart()
+                        }
+                    }
                     MainAction.TestCurrentServer -> handleLayoutTestClick()
                     MainAction.ImportQRcode -> importQRcode()
                     MainAction.ImportClipboard -> importClipboard()
