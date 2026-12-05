@@ -147,6 +147,20 @@ class MainRepository(
     override fun getSubscriptionItem(id: String): SubscriptionItem? =
         MmkvManager.decodeSubscription(id)
 
+    override fun ensureSubscription(url: String, remarks: String): SubscriptionCache {
+        MmkvManager.decodeSubscriptions().firstOrNull { it.subscription.url == url }?.let { return it }
+        val subId = Utils.getUuid()
+        val item = SubscriptionItem(
+            remarks = remarks,
+            url = url,
+            autoUpdate = true,
+            updateInterval = 180L,
+            lastUpdated = System.currentTimeMillis()
+        )
+        MmkvManager.encodeSubscription(subId, item)
+        return SubscriptionCache(subId, item)
+    }
+
     override fun getServerGuidList(groupId: String): List<String> =
         if (groupId.isEmpty()) {
             MmkvManager.decodeAllServerList()
