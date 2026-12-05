@@ -26,7 +26,10 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -40,6 +43,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import java.net.InetSocketAddress
+import java.net.Socket
 import java.util.concurrent.ConcurrentHashMap
 import java.util.regex.PatternSyntaxException
 
@@ -302,6 +307,7 @@ class MainViewModel(
                 _uiState.update { it.copy(shareQRCodeBitmap = null) }
             }
 
+            MainAction.BestServer,
             MainAction.ToggleService,
             MainAction.TestCurrentServer,
             MainAction.ImportQRcode,
@@ -317,6 +323,81 @@ class MainViewModel(
                 // Handled by Activity via its onAction lambda
             }
         }
+    }
+
+    // ---------- Best server ----------
+    private var bestServerJob: Job? = null
+
+    /**
+     * Loads the collector's fastest list, measures TCP connect time from this phone to the top
+     * candidates, selects the quickest one and calls [onReady] on the main thread.
+     */
+    fun bestServer(onReady: () -> Unit) {
+        if (bestServerJob?.isActive == true) return
+        bestServerJob = viewModelScope.launch(ioDispatcher) {
+            _isLoading.value = true
+            try {
+                toast(R.string.best_server_searching)
+                val sub = dataSource.ensureSubscription(
+                    AppConfig.COLLECTOR_BASE_URL + "fast.txt",
+                    localizedContext.getString(R.string.collector_fastest)
+                )
+                dataSource.updateConfigViaSub(sub)
+                val guids = dataSource.getServerGuidList(sub.guid).take(BEST_SERVER_CANDIDATES)
+                if (guids.isEmpty()) {
+                    toastError(R.string.best_server_failed)
+                    return@launch
+                }
+                val best = pickLowestLatency(guids) ?: guids.first()
+                dataSource.setSelectedSubscriptionId(sub.guid)
+                dataSource.setSelectServer(best)
+                cacheMutex.withLock { groupDataCache.clear() }
+                setupGroupTab(forceRefresh = true).join()
+                _uiState.update { it.copy(selectedGuid = best) }
+                val name = dataSource.decodeServerConfig(best)?.remarks.orEmpty()
+                toastSuccess(localizedContext.getString(R.string.best_server_selected, name))
+                withContext(Dispatchers.Main) { onReady() }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                LogUtil.e(AppConfig.TAG, "Best server failed", error)
+                toastError(R.string.best_server_failed)
+            } finally {
+                _isLoading.value = false
+            }
+        }
+    }
+
+    private suspend fun pickLowestLatency(guids: List<String>): String? = coroutineScope {
+        guids.map { guid ->
+            async {
+                val profile = dataSource.decodeServerConfig(guid)
+                val host = profile?.server
+                val port = profile?.serverPort?.toIntOrNull()
+                if (host.isNullOrEmpty() || port == null) null else guid to tcpConnectMillis(host, port)
+            }
+        }.awaitAll()
+            .mapNotNull { pair -> pair?.second?.let { pair.first to it } }
+            .minByOrNull { it.second }
+            ?.first
+    }
+
+    private fun tcpConnectMillis(host: String, port: Int): Long? {
+        var best: Long? = null
+        repeat(2) {
+            val start = System.nanoTime()
+            val ok = try {
+                Socket().use { it.connect(InetSocketAddress(host, port), BEST_SERVER_TIMEOUT_MS) }
+                true
+            } catch (e: Exception) {
+                false
+            }
+            if (ok) {
+                val ms = (System.nanoTime() - start) / 1_000_000
+                best = best?.let { minOf(it, ms) } ?: ms
+            }
+        }
+        return best
     }
 
     // ---------- Initialization ----------
@@ -965,5 +1046,7 @@ class MainViewModel(
 
     private companion object {
         const val TEST_RESULT_FLUSH_INTERVAL_MS = 500L
+        const val BEST_SERVER_CANDIDATES = 40
+        const val BEST_SERVER_TIMEOUT_MS = 2500
     }
 }
