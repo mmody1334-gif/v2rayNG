@@ -47,6 +47,7 @@ sealed interface MainAction {
     data object UpdateSubscriptions : MainAction
     data class UpdateGroupSubscription(val groupId: String) : MainAction
     data object ExportAll : MainAction
+    data object BestServer : MainAction
 
     data object ImportQRcode : MainAction
     data object ImportClipboard : MainAction
