@@ -587,6 +587,10 @@
     <string name="collector_section_countries">حسب الدولة</string>
     <string name="collector_select_all_countries">تحديد الكل</string>
     <string name="collector_fastest">الأسرع</string>
+    <string name="best_server_button">أفضل سيرفر</string>
+    <string name="best_server_searching">بدور على أفضل سيرفر…</string>
+    <string name="best_server_failed">مقدرتش أحمّل السيرفرات. اتأكد من النت وجرّب تاني.</string>
+    <string name="best_server_selected">أفضل سيرفر: %1$s</string>
     <string name="collector_all">كل السيرفرات</string>
     <string name="collector_servers_count">%1$d سيرفر</string>
     <string name="collector_added_badge">متضاف ✓ · %1$d سيرفر</string>
