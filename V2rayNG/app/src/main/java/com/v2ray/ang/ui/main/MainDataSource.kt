@@ -27,6 +27,7 @@ interface MainDataSource : Closeable {
 
     fun getSubscriptions(): List<SubscriptionCache>
     fun getSubscriptionItem(id: String): SubscriptionItem?
+    fun ensureSubscription(url: String, remarks: String): SubscriptionCache
 
     fun getServerGuidList(groupId: String): List<String>
     fun decodeServerConfig(guid: String): ProfileItem?
