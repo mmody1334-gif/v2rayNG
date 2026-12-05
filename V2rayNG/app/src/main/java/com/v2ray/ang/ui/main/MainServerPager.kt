@@ -125,6 +125,9 @@ fun GroupPagerPage(
     }
 
     Box(Modifier.fillMaxSize()) {
+        if (groupState.rows.isEmpty() && searchQuery.isEmpty()) {
+            BestServerEmptyState(onClick = { mainViewModel.onAction(MainAction.BestServer) })
+        }
         ServerListPage(
             rows = groupState.rows,
             selectedGuid = selectedGuid,
